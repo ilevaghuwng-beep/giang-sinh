@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Giáng Sinh - Cây Thông Noel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e3f5f 0%, #0b192c 60%, #040914 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+    }
+
+    /* Tiêu đề chúc mừng */
+    .title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      text-align: center;
+      color: #ffe8a3;
+      text-shadow: 0 0 10px #ff4d4d, 0 0 25px #ffbe0b, 0 0 40px #ff4d4d;
+      animation: titleGlow 2s ease-in-out infinite alternate, fadeInDown 1.2s ease-out both;
+      z-index: 10;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #dbeafe;
+      margin-bottom: 18px;
+      text-align: center;
+      opacity: 0.9;
+      animation: fadeInDown 1.5s ease-out both;
+      z-index: 10;
+    }
+
+    @keyframes titleGlow {
+      from {
+        text-shadow: 0 0 8px #ffbe0b, 0 0 16px #ff4d4d;
+      }
+      to {
+        text-shadow: 0 0 16px #ffe8a3, 0 0 32px #ffbe0b, 0 0 48px #ff4d4d;
+      }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Khu vực cây thông */
+    .scene {
+      position: relative;
+      width: 320px;
+      height: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      z-index: 10;
+    }
+
+    /* Hiệu ứng xuất hiện cho cây thông */
+    .tree {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      animation: treeGrow 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes treeGrow {
+      0% {
+        opacity: 0;
+        transform: scale(0.2) translateY(80px);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.05) translateY(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Ngôi sao đỉnh cây */
+    .star {
+      position: absolute;
+      top: 6px;
+      font-size: 52px;
+      color: #ffd700;
+      text-shadow: 0 0 15px #ffd700, 0 0 30px #ffae00, 0 0 50px #fff;
+      opacity: 0;
+      animation: starAppear 0.7s ease-out 1s forwards, starBlink 1.2s ease-in-out 1.7s infinite alternate;
+      z-index: 20;
+      user-select: none;
+    }
+
+    @keyframes starAppear {
+      from {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes starBlink {
+      0% {
+        transform: scale(0.95) rotate(-5deg);
+        filter: brightness(0.9);
+      }
+      100% {
+        transform: scale(1.12) rotate(5deg);
+        filter: brightness(1.3);
+      }
+    }
+
+    /* Các tầng lá cây thông */
+    .layer {
+      width: 0;
+      height: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid;
+      position: absolute;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .layer-1 {
+      top: 28px;
+      border-left-width: 68px;
+      border-right-width: 68px;
+      border-bottom-width: 92px;
+      border-bottom-color: #0f764a;
+      z-index: 5;
+    }
+
+    .layer-2 {
+      top: 84px;
+      border-left-width: 96px;
+      border-right-width: 96px;
+      border-bottom-width: 112px;
+      border-bottom-color: #0d6840;
+      z-index: 4;
+    }
+
+    .layer-3 {
+      top: 148px;
+      border-left-width: 124px;
+      border-right-width: 124px;
+      border-bottom-width: 126px;
+      border-bottom-color: #0a5836;
+      z-index: 3;
+    }
+
+    .layer-4 {
+      top: 208px;
+      border-left-width: 148px;
+      border-right-width: 148px;
+      border-bottom-width: 120px;
+      border-bottom-color: #08472b;
+      z-index: 2;
+    }
+
+    /* Thân cây */
+    .trunk {
+      width: 48px;
+      height: 60px;
+      background: linear-gradient(90deg, #4b2c1a, #7c4a2d, #4b2c1a);
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+      margin-top: -6px;
+      z-index: 1;
+      animation: treeGrow 1s ease-out forwards;
+    }
+
+    /* Hộp quà dưới gốc cây */
+    .gifts {
+      position: absolute;
+      bottom: 0;
+      width: 240px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 12;
+      padding: 0 10px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out 0.9s forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gift {
+      position: relative;
+      border-radius: 4px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .gift::before,
+    .gift::after {
+      content: '';
+      position: absolute;
+      background: #ffd166;
+    }
+
+    .gift::before {
+      width: 8px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .gift::after {
+      height: 8px;
+      width: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .gift-1 { width: 46px; height: 42px; background: #e63946; }
+    .gift-2 { width: 54px; height: 36px; background: #2a9d8f; }
+    .gift-3 { width: 40px; height: 48px; background: #457b9d; }
+
+    /* Hộp quà rơi vô hạn từ trên xuống */
+    .falling-gift {
+      position: fixed;
+      top: -60px;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      z-index: 4;
+      animation: giftFall linear forwards;
+    }
+
+    .falling-gift::before,
+    .falling-gift::after {
+      content: '';
+      position: absolute;
+      background: var(--ribbon, #ffd166);
+    }
+
+    .falling-gift::before {
+      width: 20%;
+      height: 100%;
+      left: 40%;
+    }
+
+    .falling-gift::after {
+      height: 20%;
+      width: 100%;
+      top: 40%;
+    }
+
+    @keyframes giftFall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.95;
+      }
+      50% {
+        transform: translateY(55vh) translateX(var(--sway, 20px)) rotate(180deg);
+      }
+      100% {
+        transform: translateY(115vh) translateX(calc(var(--sway, 20px) * -0.6)) rotate(360deg);
+        opacity: 0.85;
+      }
+    }
+
+    /* Bóng đèn nhấp nháy (blink) */
+    .light {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      z-index: 15;
+      animation: blink var(--duration, 1s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes blink {
+      0% {
+        opacity: 0.25;
+        transform: scale(0.75);
+        box-shadow: 0 0 2px currentColor;
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.2);
+        box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+      }
+    }
+
+    /* Tuyết rơi */
+    .snow {
+      position: fixed;
+      top: -10px;
+      color: #ffffff;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Nền tuyết dưới đất */
+    .ground {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: radial-gradient(ellipse at top, #ffffff 0%, #dbeafe 70%, #93c5fd 100%);
+      border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="title">Merry Christmas</h1>
+  <p class="subtitle">Lê Văn Hưng 122652!</p>
+
+  <div class="scene">
+    <div class="star">★</div>
+
+    <div class="tree" id="tree">
+      <div class="layer layer-1"></div>
+      <div class="layer layer-2"></div>
+      <div class="layer layer-3"></div>
+      <div class="layer layer-4"></div>
+    </div>
+
+    <div class="trunk"></div>
+
+    <div class="gifts">
+      <div class="gift gift-1"></div>
+      <div class="gift gift-2"></div>
+      <div class="gift gift-3"></div>
+    </div>
+  </div>
+
+  <div class="ground"></div>
+
+  <script>
+    // 1. Tạo đèn nhấp nháy trên cây thông
+    const tree = document.getElementById('tree');
+    const colors = ['#ff4d4d', '#ffd166', '#4cc9f0', '#ff9f1c', '#f72585', '#ffffff'];
+
+    const lightPositions = [
+      // Tầng 1
+      { x: 160, y: 66 }, { x: 138, y: 92 }, { x: 182, y: 92 },
+      // Tầng 2
+      { x: 160, y: 120 }, { x: 122, y: 145 }, { x: 198, y: 145 }, { x: 145, y: 162 }, { x: 178, y: 165 },
+      // Tầng 3
+      { x: 112, y: 198 }, { x: 160, y: 194 }, { x: 208, y: 198 },
+      { x: 96, y: 230 }, { x: 138, y: 228 }, { x: 184, y: 228 }, { x: 224, y: 230 },
+      // Tầng 4
+      { x: 82, y: 272 }, { x: 124, y: 278 }, { x: 166, y: 270 }, { x: 208, y: 278 }, { x: 242, y: 272 },
+      { x: 64, y: 304 }, { x: 108, y: 308 }, { x: 152, y: 304 }, { x: 196, y: 308 }, { x: 248, y: 304 }
+    ];
+
+    lightPositions.forEach((pos, index) => {
+      const light = document.createElement('div');
+      light.className = 'light';
+      const color = colors[index % colors.length];
+      light.style.color = color;
+      light.style.backgroundColor = color;
+      light.style.left = `${pos.x - 6}px`;
+      light.style.top = `${pos.y}px`;
+      light.style.setProperty('--duration', `${0.6 + Math.random() * 1.1}s`);
+      light.style.setProperty('--delay', `${Math.random() * 1.2}s`);
+      tree.appendChild(light);
+    });
+
+    // 2. Tạo hiệu ứng tuyết rơi
+    function createSnowflake() {
+      const snow = document.createElement('div');
+      snow.className = 'snow';
+      snow.textContent = '❄';
+      const size = Math.random() * 14 + 8;
+      snow.style.fontSize = `${size}px`;
+      snow.style.left = `${Math.random() * 100}vw`;
+      snow.style.opacity = Math.random() * 0.7 + 0.3;
+      snow.style.animationDuration = `${Math.random() * 4 + 4}s`;
+      document.body.appendChild(snow);
+
+      setTimeout(() => snow.remove(), 8000);
+    }
+
+    setInterval(createSnowflake, 140);
+
+    // 3. Tạo nhiều hộp quà bay từ trên xuống vô hạn
+    const giftColors = ['#e63946', '#2a9d8f', '#457b9d', '#f72585', '#ff9f1c', '#7209b7'];
+    const ribbonColors = ['#ffd166', '#ffffff', '#ffedd5'];
+
+    function createFallingGift() {
+      const gift = document.createElement('div');
+      gift.className = 'falling-gift';
+
+      const size = Math.floor(Math.random() * 20) + 18; // 18px - 38px
+      const duration = Math.random() * 3.5 + 4.5; // 4.5s - 8s
+      const sway = (Math.random() - 0.5) * 80; // độ lắc ngang
+
+      gift.style.width = `${size}px`;
+      gift.style.height = `${size}px`;
+      gift.style.left = `${Math.random() * 96}vw`;
+      gift.style.backgroundColor = giftColors[Math.floor(Math.random() * giftColors.length)];
+      gift.style.setProperty('--ribbon', ribbonColors[Math.floor(Math.random() * ribbonColors.length)]);
+      gift.style.setProperty('--sway', `${sway}px`);
+      gift.style.animationDuration = `${duration}s`;
+
+      document.body.appendChild(gift);
+
+      setTimeout(() => gift.remove(), duration * 1000 + 200);
+    }
+
+    setInterval(createFallingGift, 350);
+  </script>
+</body>
+</html>
